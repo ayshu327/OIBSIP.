@@ -8,6 +8,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/inventory", require("./routes/inventory"));
+app.use("/api/orders", require("./routes/orders"));
 
 app.get("/", (req, res) => {
   res.send("Pizza API is running");
