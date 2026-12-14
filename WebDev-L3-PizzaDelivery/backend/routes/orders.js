@@ -84,4 +84,34 @@ router.put("/:id/status", protect, adminOnly, async (req, res) => {
     res.status(400).json({ message: "Could not update status" });
   }
 });
+// Simulated test checkout: user pays for their own order
+router.post("/:id/pay", protect, async (req, res) => {
+  try {
+    const { success } = req.body;
+
+    const order = await Order.findOne({ _id: req.params.id, user: req.user.id });
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    if (order.paymentStatus === "paid") {
+      return res.status(400).json({ message: "Order already paid" });
+    }
+
+    if (!success) {
+      return res.status(400).json({ message: "Payment failed. Please try again." });
+    }
+
+    order.paymentStatus = "paid";
+    order.razorpayPaymentId = "test_pay_" + Date.now();
+    await order.save();
+
+    const ids = [order.base, order.sauce, order.cheese, ...order.veggies];
+    await Inventory.updateMany({ _id: { $in: ids } }, { $inc: { quantity: -1 } });
+
+    res.json({ message: "Payment successful", order });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
 module.exports = router;
