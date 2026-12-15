@@ -1,7 +1,16 @@
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import './Navbar.css'
 
 function Navbar() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/')
+  }
+
   return (
     <header className="navbar">
       <Link to="/" className="logo">Forno Atelier</Link>
@@ -13,7 +22,16 @@ function Navbar() {
         <NavLink to="/tray">Order Tray</NavLink>
       </nav>
 
-      <Link to="/signin" className="signin-btn">Sign In</Link>
+      {user ? (
+        <div className="user-area">
+          <span className="user-name">Hi, {user.name}</span>
+          <button className="signout-btn" onClick={handleLogout}>
+            Sign Out
+          </button>
+        </div>
+      ) : (
+        <Link to="/signin" className="signin-btn">Sign In</Link>
+      )}
     </header>
   )
 }

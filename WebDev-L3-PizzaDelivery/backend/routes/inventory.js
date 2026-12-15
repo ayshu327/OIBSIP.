@@ -4,6 +4,7 @@ const { protect, adminOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
+
 // Anyone logged in can see the items (needed for the pizza builder)
 router.get("/", protect, async (req, res) => {
   const items = await Inventory.find();
