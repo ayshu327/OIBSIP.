@@ -5,6 +5,8 @@ import Menu from './pages/Menu'
 import BuildPizza from './pages/BuildPizza'
 import Auth from './pages/Auth'
 import Tray from './pages/Tray'
+import Orders from './pages/Orders'
+import Staff from './pages/Staff'
 
 function App() {
   return (
@@ -15,7 +17,9 @@ function App() {
           <Route path="/" element={<Menu />} />
           <Route path="/build" element={<BuildPizza />} />
           <Route path="/signin" element={<Auth />} />
-           <Route path="/tray" element={<Tray />} />
+          <Route path="/tray" element={<Tray />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/staff" element={<Staff />} />
         </Routes>
       </main>
       <Footer />
