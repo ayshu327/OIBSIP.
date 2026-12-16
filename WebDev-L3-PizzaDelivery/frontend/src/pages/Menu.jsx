@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { pizzas } from '../data/pizzas'
 import './Menu.css'
+import { useCart } from '../context/CartContext'
 
 function Menu() {
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
+  const { addItem } = useCart()
 
   const visiblePizzas = pizzas.filter((pizza) => {
     const matchesType = filter === 'All' || pizza.type === filter
@@ -89,7 +91,9 @@ function Menu() {
 
                 <div className="pizza-footer">
                   <span className="pizza-price">₹{pizza.price}</span>
-                  <button className="add-btn">+ Add to Tray</button>
+                                    <button className="add-btn" onClick={() => addItem(pizza)}>
+                    + Add to Tray
+                  </button>
                 </div>
               </div>
             </article>

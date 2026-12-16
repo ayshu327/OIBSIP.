@@ -1,9 +1,11 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 import './Navbar.css'
 
 function Navbar() {
   const { user, logout } = useAuth()
+  const { count } = useCart()
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -19,7 +21,8 @@ function Navbar() {
         <NavLink to="/" end>Menu</NavLink>
         <NavLink to="/build">Build Pizza</NavLink>
         <NavLink to="/orders">My Orders</NavLink>
-        <NavLink to="/tray">Order Tray</NavLink>
+        <NavLink to="/tray"> Order Tray{count > 0 && ` (${count})`}
+        </NavLink>
       </nav>
 
       {user ? (

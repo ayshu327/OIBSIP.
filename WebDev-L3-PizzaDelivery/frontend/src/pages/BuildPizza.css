@@ -1,0 +1,266 @@
+.builder-page {
+  padding: 56px 56px 80px;
+}
+
+.builder-tag {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.builder-page h1 {
+  font-size: 52px;
+  margin-bottom: 16px;
+}
+
+.builder-sub {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 800px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.builder-note,
+.builder-error {
+  margin-bottom: 24px;
+}
+
+.builder-error {
+  color: #8a1f12;
+}
+
+.builder-gate {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 56px 48px;
+  text-align: center;
+}
+
+.builder-gate h1 {
+  font-size: 40px;
+}
+
+.builder-gate p {
+  color: var(--muted);
+  margin: 16px 0 28px;
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.builder-step {
+  margin-bottom: 48px;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.step-header h2 {
+  font-size: 30px;
+}
+
+.step-header span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.option-card {
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 120px;
+  justify-content: space-between;
+}
+
+.option-card.selected {
+  background: #f9efec;
+  border-color: var(--red);
+}
+
+.option-card.out {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.option-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.option-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option-price {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.option-bottom {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.option-selected {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.check.checked {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.builder-summary {
+  position: sticky;
+  top: 100px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.summary-rows {
+  background: #f4f2ee;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 17px;
+}
+
+.summary-line span:first-child {
+  color: var(--muted);
+}
+
+.summary-line span:last-child {
+  text-align: right;
+  font-weight: 500;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.price-row > span:last-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.builder-summary .qty-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 12px;
+  color: var(--text);
+}
+
+.builder-summary .qty-box button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  width: 28px;
+}
+
+.price-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding: 22px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.add-custom-btn {
+  width: 100%;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.add-custom-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.builder-hint {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.builder-added {
+  margin-top: 12px;
+  text-align: center;
+  color: #1d5a2a;
+  font-weight: 600;
+}
+
+.builder-added a {
+  color: var(--red);
+  text-decoration: underline;
+}
