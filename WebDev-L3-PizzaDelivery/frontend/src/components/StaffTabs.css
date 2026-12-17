@@ -1,0 +1,20 @@
+.staff-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.staff-tabs a {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.staff-tabs a.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}

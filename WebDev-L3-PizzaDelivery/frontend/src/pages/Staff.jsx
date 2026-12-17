@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
 import './Staff.css'
+import StaffTabs from '../components/StaffTabs'
 
 const stages = ['Order Received', 'In Kitchen', 'Sent to Delivery']
 const filters = ['All', ...stages]
@@ -87,6 +88,8 @@ function Staff() {
   return (
     <div className="staff-page">
       <h1 className="staff-title">Staff Portal</h1>
+      <h1 className="staff-title">Staff Portal</h1>
+      <StaffTabs />
       <p className="staff-sub">
         All customer orders. This list refreshes every 10 seconds.
       </p>

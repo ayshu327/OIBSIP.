@@ -191,3 +191,87 @@
 .status-btn:not(.current):disabled {
   opacity: 0.5;
 }
+.stock-group {
+  max-width: 900px;
+  margin-bottom: 36px;
+}
+
+.stock-group h2 {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+.stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stock-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 220px;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+}
+
+.stock-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stock-name span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stock-qty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qty-number {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.qty-number.low {
+  color: #b3261e;
+}
+
+.qty-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stock-refill {
+  display: flex;
+  gap: 8px;
+}
+
+.stock-refill input {
+  width: 90px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.stock-refill button {
+  flex: 1;
+  background: var(--text);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.stock-refill button:disabled {
+  opacity: 0.6;
+}
