@@ -207,3 +207,13 @@
   border-radius: 10px;
   font-weight: 600;
 }
+.add-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.price-note {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}

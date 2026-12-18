@@ -4,10 +4,10 @@ export const pizzas = [
     name: 'Margherita Classica',
     type: 'Veg',
     bake: 14,
-    toppings: 'San Marzano · Fior di Latte · Basil',
+    toppings: 'Tomato · Mozzarella',
     description:
-      '48-hour sourdough crust topped with hand-crushed DOP San Marzano tomatoes, fior di latte mozzarella, fresh sweet basil, and extra-virgin olive oil.',
-    price: 349,
+      'Classic thin crust topped with tomato sauce and melted mozzarella, baked hot in the wood-fired oven.',
+    recipe: { base: 'Thin Crust', sauce: 'Tomato', cheese: 'Mozzarella', veggies: [] },
     image: '/pizzas/margherita.jpg',
   },
   {
@@ -18,7 +18,7 @@ export const pizzas = [
     toppings: 'Cupped Pepperoni · Provolone · Chili Honey',
     description:
       'Crispy cupped artisanal pepperoni over smoky Calabrian arrabbiata and aged provolone, finished with wildflower chili honey and fresh oregano.',
-    price: 499,
+    recipe: null,
     image: '/pizzas/pepperoni.jpg',
   },
   {
@@ -26,10 +26,10 @@ export const pizzas = [
     name: 'Truffle Wild Mushroom',
     type: 'Veg',
     bake: 16,
-    toppings: 'Roasted Cremini · Garlic Cream · Thyme',
+    toppings: 'Mushroom · White Garlic · Parmesan',
     description:
-      'Roasted garlic cream base layered with seared cremini and oyster mushrooms, aged alpine fontina, fresh lemon thyme, and black truffle oil.',
-    price: 549,
+      'Thick crust with a white garlic sauce, seared mushrooms and shaved parmesan.',
+    recipe: { base: 'Thick Crust', sauce: 'White Garlic', cheese: 'Parmesan', veggies: ['Mushroom'] },
     image: '/pizzas/truffle.jpg',
   },
   {
@@ -37,10 +37,10 @@ export const pizzas = [
     name: 'Mediterranean Garden',
     type: 'Veg',
     bake: 15,
-    toppings: 'Charred Peppers · Kalamata · Artichoke',
+    toppings: 'Capsicum · Olives · Onion',
     description:
-      'Whole-wheat rosemary dough layered with San Marzano sauce, wood-roasted bell peppers, Kalamata olives, baby spinach, and creamy mozzarella.',
-    price: 449,
+      'Whole-wheat crust layered with tomato sauce, mozzarella, capsicum, olives and onion.',
+    recipe: { base: 'Whole Wheat', sauce: 'Tomato', cheese: 'Mozzarella', veggies: ['Capsicum', 'Olives', 'Onion'] },
     image: '/pizzas/garden.jpg',
   },
   {
@@ -48,10 +48,10 @@ export const pizzas = [
     name: 'Genovese Pesto & Burrata',
     type: 'Veg',
     bake: 15,
-    toppings: 'Basil Pesto · Torn Burrata · Cherry Tomatoes',
+    toppings: 'Pesto · Mozzarella · Olives',
     description:
-      'Vibrant house-made Genovese basil pesto beneath blistered heirloom cherry tomatoes and a whole torn buffalo burrata dusted with cracked pepper.',
-    price: 529,
+      'Thin crust with vibrant basil pesto, melted mozzarella and olives.',
+    recipe: { base: 'Thin Crust', sauce: 'Pesto', cheese: 'Mozzarella', veggies: ['Olives'] },
     image: '/pizzas/pesto.jpg',
   },
 ]

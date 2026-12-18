@@ -1,13 +1,81 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import api from '../api'
+import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 import { pizzas } from '../data/pizzas'
 import './Menu.css'
-import { useCart } from '../context/CartContext'
 
 function Menu() {
+  const { user } = useAuth()
+  const { addItem } = useCart()
+  const navigate = useNavigate()
+
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
-  const { addItem } = useCart()
+  const [inventory, setInventory] = useState([])
+
+  useEffect(() => {
+    if (!user) {
+      setInventory([])
+      return
+    }
+    api
+      .get('/inventory')
+      .then((res) => setInventory(res.data))
+      .catch(() => setInventory([]))
+  }, [user])
+
+  function findItem(category, name) {
+    return inventory.find(
+      (i) =>
+        i.category === category &&
+        i.name.toLowerCase() === name.toLowerCase()
+    )
+  }
+
+  function describe(pizza) {
+    if (!pizza.recipe) return { state: 'soon' }
+    if (!user) return { state: 'signin' }
+    if (inventory.length === 0) return { state: 'loading' }
+
+    const base = findItem('base', pizza.recipe.base)
+    const sauce = findItem('sauce', pizza.recipe.sauce)
+    const cheese = findItem('cheese', pizza.recipe.cheese)
+    const veggies = pizza.recipe.veggies.map((v) => findItem('veggie', v))
+
+    const all = [base, sauce, cheese, ...veggies]
+    if (all.some((i) => !i)) return { state: 'missing' }
+    if (all.some((i) => i.quantity < 1)) return { state: 'out' }
+
+    return {
+      state: 'ready',
+      price: all.reduce((sum, i) => sum + i.price, 0),
+      custom: {
+        base: base._id,
+        sauce: sauce._id,
+        cheese: cheese._id,
+        veggies: veggies.map((v) => v._id),
+      },
+      ingredients: all.map((i) => i.name).join(' · '),
+    }
+  }
+
+  function handleAdd(pizza, info) {
+    if (info.state === 'signin') {
+      navigate('/signin')
+      return
+    }
+    if (info.state !== 'ready') return
+
+    addItem({
+      id: `menu-${pizza.id}`,
+      name: pizza.name,
+      toppings: info.ingredients,
+      price: info.price,
+      custom: info.custom,
+    })
+  }
 
   const visiblePizzas = pizzas.filter((pizza) => {
     const matchesType = filter === 'All' || pizza.type === filter
@@ -75,29 +143,70 @@ function Menu() {
         </div>
 
         <div className="pizza-grid">
-          {visiblePizzas.map((pizza) => (
-            <article key={pizza.id} className="pizza-card">
-              <div className="pizza-img">
-                <img src={pizza.image} alt={pizza.name} />
-              </div>
+          {visiblePizzas.map((pizza) => {
+            const info = describe(pizza)
 
-              <div className="pizza-body">
-                <p className="pizza-meta">
-                  {pizza.type} · {pizza.bake} min bake · Available
-                </p>
-                <h3>{pizza.name}</h3>
-                <p className="pizza-toppings">{pizza.toppings}</p>
-                <p className="pizza-desc">{pizza.description}</p>
+            const status =
+              info.state === 'out'
+                ? 'Out of stock'
+                : info.state === 'soon'
+                ? 'Coming soon'
+                : 'Available'
 
-                <div className="pizza-footer">
-                  <span className="pizza-price">₹{pizza.price}</span>
-                                    <button className="add-btn" onClick={() => addItem(pizza)}>
-                    + Add to Tray
-                  </button>
+            const buttonText =
+              info.state === 'signin'
+                ? 'Sign in to order'
+                : info.state === 'soon'
+                ? 'Coming soon'
+                : info.state === 'out'
+                ? 'Out of stock'
+                : info.state === 'missing'
+                ? 'Unavailable'
+                : '+ Add to Tray'
+
+            return (
+              <article key={pizza.id} className="pizza-card">
+                <div className="pizza-img">
+                  <img src={pizza.image} alt={pizza.name} />
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="pizza-body">
+                  <p className="pizza-meta">
+                    {pizza.type} · {pizza.bake} min bake · {status}
+                  </p>
+                  <h3>{pizza.name}</h3>
+                  <p className="pizza-toppings">{pizza.toppings}</p>
+                  <p className="pizza-desc">{pizza.description}</p>
+
+                  <div className="pizza-footer">
+                    <span className="pizza-price">
+                      {info.state === 'ready' ? (
+                        `₹${info.price}`
+                      ) : (
+                        <span className="price-note">
+                          {info.state === 'signin'
+                            ? 'Sign in for price'
+                            : '—'}
+                        </span>
+                      )}
+                    </span>
+                    <button
+                      className="add-btn"
+                      disabled={
+                        info.state === 'soon' ||
+                        info.state === 'out' ||
+                        info.state === 'missing' ||
+                        info.state === 'loading'
+                      }
+                      onClick={() => handleAdd(pizza, info)}
+                    >
+                      {buttonText}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </section>
     </div>
