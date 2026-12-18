@@ -275,3 +275,49 @@
 .stock-refill button:disabled {
   opacity: 0.6;
 }
+@media (max-width: 700px) {
+  .staff-page {
+    padding: 28px 20px 56px;
+  }
+
+  .staff-title {
+    font-size: 32px;
+  }
+
+  .staff-gate {
+    padding: 40px 24px;
+    border-radius: 20px;
+  }
+
+  .staff-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .staff-order {
+    padding: 20px;
+  }
+
+  .staff-order-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .staff-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status-btn {
+    flex: 1 1 100%;
+  }
+
+  .stock-row {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+
+  .stock-refill {
+    grid-column: 1 / -1;
+  }
+}

@@ -165,3 +165,42 @@ V.orders-page {
   color: var(--text);
   font-weight: 600;
 }
+@media (max-width: 700px) {
+  .orders-page {
+    padding: 28px 20px 56px;
+  }
+
+  .orders-title {
+    font-size: 32px;
+  }
+
+  .orders-gate {
+    padding: 40px 24px;
+    border-radius: 20px;
+  }
+
+  .orders-gate h1,
+  .orders-gate h2 {
+    font-size: 28px;
+  }
+
+  .order-card {
+    padding: 22px 20px;
+  }
+
+  .order-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .order-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stage {
+    font-size: 12px;
+    text-align: center;
+  }
+}

@@ -171,3 +171,46 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+@media (max-width: 900px) {
+  .tray-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tray-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .tray-page {
+    padding: 28px 20px 56px;
+  }
+
+  .tray-title {
+    font-size: 32px;
+  }
+
+  .tray-item {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .tray-item-price {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .tray-empty {
+    padding: 40px 24px;
+    border-radius: 20px;
+  }
+
+  .tray-empty h1 {
+    font-size: 30px;
+  }
+
+  .tray-empty-buttons {
+    flex-wrap: wrap;
+  }
+}
