@@ -15,7 +15,7 @@ A full-stack pizza ordering app built for the Oasis Infobyte (OIBSIP) Web Develo
 **Staff (admin)**
 - Staff Portal with all orders, counters per status, and status buttons
 - Stock page showing every ingredient, low-stock warnings and a refill control
-- Low-stock alert emails from the backend
+- Low-stock alert emails from the backend (sent to a test inbox, see the note below)
 
 **General**
 - Ingredient stock goes down automatically when an order is paid
@@ -103,6 +103,7 @@ Open http://localhost:5173
 - Email verification at sign-up is not implemented.
 - The Pepperoni pizza is marked "Coming soon" because there is no pepperoni ingredient in the database.
 - Ready-made pizzas are fixed recipes made from the ingredients in the database, so their prices are the sum of those ingredients.
+- Stock alert emails use an Ethereal test account, so they are not delivered to a real inbox. The backend prints an "Email preview link" in its terminal, and opening that link shows the email.
 
 ## Author
 
