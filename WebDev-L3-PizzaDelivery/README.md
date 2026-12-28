@@ -2,6 +2,23 @@
 
 A full-stack pizza ordering app built for the Oasis Infobyte (OIBSIP) Web Development internship, Level 3. Customers can browse a menu, build a custom pizza, check out and track their order. Kitchen staff manage orders and ingredient stock from a staff portal.
 
+## Screenshots
+
+### Menu
+![Menu page](screenshots/menu.png)
+
+### Custom pizza builder
+![Custom pizza builder](screenshots/builder.png)
+
+### Order tray
+![Order tray](screenshots/tray.png)
+
+### Live order tracking
+![My orders](screenshots/orders.png)
+
+### Staff portal
+![Staff portal](screenshots/staff.png)
+
 ## Features
 
 **Customers**
